@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZipNova Studio Pro | الاستوديو الشامل للكتب والملفات</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Ambient background lighting -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h1>ZipNova <span>Studio Pro</span></h1>
+          <p>الاستوديو الشامل لضغط الكتب الرقمية والمصورة، والملفات والمجلدات</p>
+        </div>
+      </div>
+      <div class="badge-status">
+        <span class="status-dot"></span>
+        <span id="engineStatusText">جاهز للعمل</span>
+      </div>
+    </header>
+
+    <!-- Unified Mode Switcher (HCI Cognitive Tabs) -->
+    <nav class="mode-nav">
+      <button class="nav-tab active" id="tabBooks" data-mode="books">
+        <span class="tab-icon">📚</span>
+        <div class="tab-content">
+          <span class="tab-title">استوديو الكتب (PDF)</span>
+          <span class="tab-subtitle">كتب رقمية وممسوحة ضوئياً</span>
+        </div>
+      </button>
+
+      <button class="nav-tab" id="tabFiles" data-mode="files">
+        <span class="tab-icon">📁</span>
+        <div class="tab-content">
+          <span class="tab-title">أرشيف الملفات والمجلدات</span>
+          <span class="tab-subtitle">تجميع وضغط مجلدات وملفات ZIP</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- Main Workspace Card -->
+    <main class="main-card">
+
+      <!-- ============================================== -->
+      <!-- SECTION 1: BOOK STUDIO PANEL                   -->
+      <!-- ============================================== -->
+      <section class="mode-panel active" id="panelBooks">
+        <!-- Book Dropzone -->
+        <div class="dropzone" id="dropzoneBook">
+          <div class="drop-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h3>اختر الكتاب الإلكتروني (PDF)</h3>
+          <p class="drop-hint">يتعرف المحرك تلقائياً على بنية الكتاب (رقمي بنصوص متجهة أم ممسوح كصور)</p>
+          <div class="action-buttons">
+            <button class="btn btn-secondary" id="btnSelectBook">
+              <span class="btn-icon">📖</span> اختيار كتاب PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Pre-Flight Book Diagnostic Card -->
+        <div class="diagnostic-card hidden" id="bookDiagCard">
+          <div class="diag-header">
+            <div class="badge-type" id="bookTypeBadge">📖 فحص الكتاب...</div>
+            <button class="btn-text-danger" id="btnClearBook">إلغاء ✖</button>
+          </div>
+
+          <div class="diag-meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">اسم الكتاب</span>
+              <span class="meta-val" id="bookFileName">-</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">عدد الصفحات</span>
+              <span class="meta-val" id="bookPageCount">-</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">الحجم الأصلي</span>
+              <span class="meta-val highlight" id="bookOrigSize">-</span>
+            </div>
+          </div>
+
+          <div class="recommendation-box" id="bookRecommendation">
+            جاري فحص وتصنيف بنية الكتاب...
+          </div>
+        </div>
+
+        <!-- Book Optimization Options -->
+        <div class="options-group">
+          <label class="group-label">نمط ضغط الكتاب (Optimization Profile)</label>
+          <div class="radio-grid">
+            <label class="radio-card selected">
+              <input type="radio" name="bookPreset" value="balanced" checked>
+              <div class="radio-content">
+                <span class="radio-title">📱 شاشات وقراءة (150 DPI)</span>
+                <span class="radio-desc">حفظ نقاء النصوص 100% مع تقليص الحجم (~70%)</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="bookPreset" value="max_saving">
+              <div class="radio-content">
+                <span class="radio-title">⚡ أقصى ضغط للمشاركة (120 DPI)</span>
+                <span class="radio-desc">أصغر حجم ممكن للنقل والواتساب (~85%)</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="bookPreset" value="high_qual">
+              <div class="radio-content">
+                <span class="radio-title">🎨 جودة عالية للطباعة (200 DPI)</span>
+                <span class="radio-desc">للكتب الفنية والمراجع الملونة (~45%)</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Grayscale Toggle -->
+          <div class="feature-toggle">
+            <label class="switch-control">
+              <input type="checkbox" id="chkGrayscale">
+              <span class="slider"></span>
+              <span class="switch-body">
+                <strong>🔲 تنقية وتحويل لتدرج رمادي (Grayscale)</strong>
+                <small>إلغاء اصفرار الورق وضوضاء الماسحات، وتخفيض حجم الكتب الممسوحة بنسبة إضافية هائلة.</small>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- SECTION 2: FILES & FOLDERS ARCHIVE PANEL       -->
+      <!-- ============================================== -->
+      <section class="mode-panel hidden" id="panelFiles">
+        <!-- Files Dropzone -->
+        <div class="dropzone" id="dropzoneFiles">
+          <div class="drop-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3>اختر الملفات أو المجلدات لضغطها في أرشيف ZIP</h3>
+          <p class="drop-hint">يدعم المجلدات المتفرعة بالكامل، المجلدات الفارغة، والحماية ضد التكرار</p>
+          <div class="action-buttons">
+            <button class="btn btn-secondary" id="btnSelectFiles">
+              <span class="btn-icon">📄</span> اختيار ملفات
+            </button>
+            <button class="btn btn-secondary" id="btnSelectFolder">
+              <span class="btn-icon">📂</span> اختيار مجلد كامل
+            </button>
+          </div>
+        </div>
+
+        <!-- Files Selection Summary -->
+        <div class="selection-summary hidden" id="filesSummaryCard">
+          <div class="summary-header">
+            <div class="summary-title" id="filesSummaryTitle">الملفات المختارة</div>
+            <span class="badge" id="filesSizeBadge">0 B</span>
+            <button class="btn-text-danger" id="btnClearFiles">إلغاء ✖</button>
+          </div>
+          <div class="summary-list" id="filesSummaryList"></div>
+        </div>
+
+        <!-- Archive Compression Options -->
+        <div class="options-group">
+          <label class="group-label">خوارزمية ومستوى الضغط للأرشيف</label>
+          <div class="radio-grid">
+            <label class="radio-card selected">
+              <input type="radio" name="archiveLevel" value="standard" checked>
+              <div class="radio-content">
+                <span class="radio-title">متوازن (Standard ZIP)</span>
+                <span class="radio-desc">سريع ومتوافق مع كل البرامج والأنظمة</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="archiveLevel" value="lzma">
+              <div class="radio-content">
+                <span class="radio-title">أقصى ضغط (Max LZMA)</span>
+                <span class="radio-desc">أعلى نسبة ضغط ممكنة للملفات الضخمة</span>
+              </div>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="archiveLevel" value="stored">
+              <div class="radio-content">
+                <span class="radio-title">تجميع سريع (Fast Stored)</span>
+                <span class="radio-desc">تجميع فوري للملفات دون استهلاك معالج</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- COMMON TARGET DESTINATION CARD                 -->
+      <!-- ============================================== -->
+      <section class="destination-card hidden" id="destinationArea">
+        <div class="dest-header">
+          <span class="dest-label">🎯 مسار حفظ الملف الناتج:</span>
+          <button class="btn-link" id="btnChangeDest">تغيير المكان ✏️</button>
+        </div>
+        <div class="dest-path" id="destPathDisplay">-</div>
+      </section>
+
+      <!-- Action Button -->
+      <button class="btn btn-primary btn-block" id="btnAction" disabled>
+        <span class="btn-text" id="btnActionText">اختر كتاباً أو ملفات للبدء</span>
+        <span class="btn-glow"></span>
+      </button>
+
+      <!-- Error Card -->
+      <div class="error-card hidden" id="errorCard">
+        <div class="error-badge">⚠️ تنبيه خطأ</div>
+        <div class="error-text" id="errorText"></div>
+      </div>
+
+      <!-- Real-Time Progress Area -->
+      <div class="progress-section hidden" id="progressArea">
+        <div class="progress-info">
+          <span id="progressStatus">جاري الفحص والتهيئة...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="progress-footer">
+          <span class="progress-sub" id="progressSub"></span>
+          <button class="btn-cancel" id="btnCancel">إلغاء ✖</button>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-card hidden" id="resultCard">
+        <div class="result-badge">✨ تم إنجاز العملية بنجاح تام!</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">الحجم الأصلي</span>
+            <span class="stat-value" id="statOriginal">-</span>
+          </div>
+          <div class="stat-box highlight">
+            <span class="stat-label">الحجم الناتج</span>
+            <span class="stat-value" id="statCompressed">-</span>
+          </div>
+          <div class="stat-box success">
+            <span class="stat-label">المساحة الموفرة</span>
+            <span class="stat-value" id="statSaved">0%</span>
+          </div>
+        </div>
+        <div class="result-meta" id="resultMeta"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary hidden" id="btnOpenBookAction">
+            📖 قراءة الكتاب الآن
+          </button>
+          <button class="btn btn-success" id="btnOpenFolderAction">
+            📂 موقع الملف
+          </button>
+          <button class="btn btn-secondary" id="btnResetAction">
+            🔄 عملية جديدة
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>💡 ZipNova Studio Pro — تطبيق موحد يجمع معمارية ضغط متقدمة للكتب مع حماية المتجهات وأرشيف الملفات الذكي.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
